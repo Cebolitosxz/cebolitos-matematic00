@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 15 23 42;
+  }
+
+  .dark {
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+  }
+
+  * {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .formula-box {
+    @apply bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-400 dark:border-amber-600
+           rounded-xl p-4 my-4 font-mono text-center text-lg;
+  }
+
+  .tip-box {
+    @apply bg-green-50 dark:bg-green-950/30 border-l-4 border-green-500
+           rounded-r-xl p-4 my-4;
+  }
+
+  .warning-box {
+    @apply bg-red-50 dark:bg-red-950/30 border-l-4 border-red-500
+           rounded-r-xl p-4 my-4;
+  }
+
+  .example-box {
+    @apply bg-blue-50 dark:bg-blue-950/30 border-2 border-blue-300 dark:border-blue-700
+           rounded-xl p-4 my-4;
+  }
+
+  .btn-primary {
+    @apply bg-amber-500 hover:bg-amber-600 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           shadow-md hover:shadow-lg active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700
+           text-slate-700 dark:text-slate-200 font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-md
+           border border-slate-100 dark:border-slate-700
+           transition-all duration-200;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-800;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-amber-400 rounded-full;
+}
